@@ -5,11 +5,11 @@ import 'package:contacts/screens/home_screen.dart';
 import 'package:contacts/utils/responsive.dart';
 import 'package:contacts/widgets/my_button_widget.dart';
 import 'package:contacts/widgets/my_textfiled_widget.dart';
-import 'package:cool_alert/cool_alert.dart';
 import 'package:crypto/crypto.dart';
 import 'package:device_info_plus/device_info_plus.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+import 'package:quickalert/quickalert.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class LicenseScreen extends StatelessWidget {
@@ -27,9 +27,9 @@ class LicenseScreen extends StatelessWidget {
   }
 
   void showSuccessDialog(BuildContext context){
-   CoolAlert.show(
+   QuickAlert.show(
     context: context,
-    type: CoolAlertType.success,
+    type: QuickAlertType.success,
     width: 100,
     title: 'موفق',
     confirmBtnText: 'باشه',

@@ -1,8 +1,8 @@
 import 'dart:convert' as convert;
 import 'package:connectivity_plus/connectivity_plus.dart';
-import 'package:cool_alert/cool_alert.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:http/http.dart' as http;
+import 'package:quickalert/quickalert.dart';
 import '../models/contact.dart';
 
 class Network{
@@ -17,7 +17,7 @@ class Network{
   static bool isConnected = false;
   static Future<bool> checkInternet(BuildContext context) async{
    Connectivity().onConnectivityChanged.listen((status) { 
-    if (status == ConnectivityResult.wifi || status == ConnectivityResult.mobile) {
+    if (status.contains(ConnectivityResult.wifi) || status.contains(ConnectivityResult.mobile)) {
       isConnected = true;
     }else{
       showInternetError(context);
@@ -31,9 +31,9 @@ class Network{
 
   //* show Internet Error
   static void showInternetError(BuildContext context){
-    CoolAlert.show(
+    QuickAlert.show(
     context: context,
-    type: CoolAlertType.error,
+    type: QuickAlertType.error,
     width: 100,
     title: 'خطا',
     text: '! شما به اینترنت متصل نیستید',

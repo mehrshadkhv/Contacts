@@ -1,6 +1,6 @@
 import 'package:contacts/screens/home_screen.dart';
 import 'package:contacts/screens/license_screen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:contacts/utils/network.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
